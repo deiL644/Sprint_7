@@ -1,7 +1,6 @@
 import pytest
 
 from api_client import ScooterApiClient
-from helpers import generate_courier_payload, register_new_courier_and_return_login_password
 
 
 @pytest.fixture
@@ -10,14 +9,29 @@ def api_client():
 
 
 @pytest.fixture
-def courier_payload():
-    return generate_courier_payload()
+def courier_cleanup(api_client):
+    couriers = []
+
+    yield couriers
+
+    for courier in couriers:
+        login_response = api_client.login_courier(
+            {
+                "login": courier["login"],
+                "password": courier["password"],
+            }
+        )
+
+        if login_response.status_code == 200:
+            api_client.delete_courier(login_response.json()["id"])
 
 
 @pytest.fixture
 def registered_courier(api_client):
-    login_password = register_new_courier_and_return_login_password()
-    assert login_password
+    login_password = api_client.register_new_courier_and_return_login_password()
+    if not login_password:
+        raise RuntimeError("Courier was not created")
+
     courier = {
         "login": login_password[0],
         "password": login_password[1],

@@ -1,15 +1,13 @@
 ORDER_COLORS = [["BLACK"], ["GREY"], ["BLACK", "GREY"], None]
 
-CREATE_COURIER_REQUIRED_FIELDS = ["login", "password"]
-LOGIN_COURIER_REQUIRED_FIELDS = [
-    ("login", 400),
-    ("password", 504),
+CREATE_COURIER_REQUIRED_FIELDS = [
+    ("login", "Недостаточно данных для создания учетной записи"),
+    ("password", "Недостаточно данных для создания учетной записи"),
 ]
-
-WRONG_CREDENTIALS = [
-    ("wrong_login", "correct_password"),
-    ("correct_login", "wrong_password"),
-]
+COURIER_DUPLICATE_MESSAGE = "Этот логин уже используется. Попробуйте другой."
+LOGIN_REQUIRED_FIELD_MESSAGE = "Недостаточно данных для входа"
+LOGIN_MISSING_PASSWORD_MESSAGE = "Service unavailable"
+COURIER_NOT_FOUND_MESSAGE = "Учетная запись не найдена"
 
 NONEXISTENT_COURIER = {
     "login": "nonexistent_login_12345",
